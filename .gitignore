@@ -46,6 +46,11 @@ build/
 .env.test.local
 .env.production.local
 
+# ASP.NET secrets (contain DB passwords, JWT keys — never commit)
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+
 # IDE
 .vscode/
 .idea/

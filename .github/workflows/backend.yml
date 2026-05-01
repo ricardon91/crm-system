@@ -1,0 +1,42 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, development]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 8)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        working-directory: backend
+        run: dotnet restore CRM.sln
+
+      - name: Build
+        working-directory: backend
+        run: dotnet build CRM.sln --no-restore --configuration Release
+
+      - name: Run Domain tests
+        working-directory: backend
+        run: dotnet test tests/CRM.Domain.Tests/CRM.Domain.Tests.csproj --no-build --configuration Release --verbosity normal
+
+      - name: Run Application tests
+        working-directory: backend
+        run: dotnet test tests/CRM.Application.Tests/CRM.Application.Tests.csproj --no-build --configuration Release --verbosity normal

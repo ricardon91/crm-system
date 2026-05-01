@@ -132,6 +132,7 @@ public class LeadService : ILeadService
             lead.Id,
             lead.FirstName,
             lead.LastName,
+            lead.FullName,
             lead.Email.Value,
             lead.Phone?.Value,
             lead.CompanyName,

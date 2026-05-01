@@ -6,6 +6,7 @@ public record LeadDto(
     Guid Id,
     string FirstName,
     string LastName,
+    string FullName,
     string Email,
     string? Phone,
     string? CompanyName,
